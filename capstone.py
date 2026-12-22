@@ -31,8 +31,21 @@ Countries differ in their testing and reporting practices.
 """)
 url = "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/refs/heads/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_confirmed_global.csv"
 covid = pd.read_csv(url)
+
+exclude = [
+    'Antarctica',
+    'Diamond Princess',
+    'MS Zaandam',
+    'Summer Olympics 2020',
+    'Winter Olympics 2022'
+]
+
+for name in exclude:
+    covid = covid.loc[covid['Country/Region'] != name]
+
 country_cases = covid.drop(['Province/State', 'Lat', 'Long'], axis = 1)
 country_cases = country_cases.groupby(['Country/Region']).sum().reset_index()
+
 display = st.radio(
     "Choose case counts",
     ("Cumulative", "Daily")
